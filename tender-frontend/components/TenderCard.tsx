@@ -5,9 +5,16 @@ interface TenderCardProps {
 }
 
 export default function TenderCard({ tender }: TenderCardProps) {
-  const publishDate = tender.publish_date ? new Date(tender.publish_date).toLocaleDateString() : 'N/A';
-  const closingDate = tender.closing_date ? tender.closing_date : 'N/A';
-  
+  const formatDate = (dateStr: string | undefined) => {
+    if (!dateStr) return 'N/A';
+    const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+
+  const publishDate = formatDate(tender.publish_date);
+  const closingDate = formatDate(tender.closing_date);
+
   // Reverted back to standard raw URL since the backend is directly piping local files to us now!
   const pdfUrl = tender.pdf_url && tender.pdf_url !== '#' ? tender.pdf_url : 'https://eproc2.bihar.gov.in';
 

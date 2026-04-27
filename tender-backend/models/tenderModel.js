@@ -32,8 +32,36 @@ class TenderModel {
         return result;
     }
 
-    static async getAllTenders() {
-        const [rows] = await db.execute('SELECT * FROM tenders ORDER BY publish_date DESC LIMIT 50');
+    static async getAllTenders(category = null) {
+        let query = 'SELECT * FROM tenders';
+        let params = [];
+
+        if (category === 'IT') {
+            query += ` WHERE 
+                title LIKE '%Information Technology%' OR 
+                title LIKE '%Computer%' OR 
+                title LIKE '%Software%' OR 
+                title LIKE '%Hardware%' OR 
+                title LIKE '%Networking%' OR 
+                title LIKE '%CCTV%' OR 
+                title LIKE '%Laptop%' OR 
+                title LIKE '%Desktop%' OR 
+                title LIKE '%Server%' OR 
+                title LIKE '%Printer%' OR 
+                title LIKE '%Digitization%' OR 
+                title LIKE '%Broadband%' OR 
+                title LIKE '%Wi-Fi%' OR 
+                title LIKE '% IT %' OR title LIKE 'IT %' OR title LIKE '% IT' OR 
+                title LIKE '% NIC %' OR title LIKE 'NIC %' OR title LIKE '% NIC' OR 
+                title LIKE '% ERP %' OR title LIKE 'ERP %' OR title LIKE '% ERP' OR 
+                department LIKE '%BELTRON%' OR 
+                department LIKE '%Information Technology%' OR 
+                department LIKE '% IT %' OR department LIKE 'IT %' OR department LIKE '% IT'`;
+        }
+
+        query += ' ORDER BY publish_date DESC LIMIT 50';
+        
+        const [rows] = await db.execute(query, params);
         return rows;
     }
 }

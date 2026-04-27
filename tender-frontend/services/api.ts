@@ -9,10 +9,11 @@ export interface Tender {
     pdf_url?: string;
 }
 
-export const fetchTendersAPI = async (): Promise<Tender[]> => {
+export const fetchTendersAPI = async (category?: string): Promise<Tender[]> => {
     const url = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3000/api';
     try {
-        const res = await axios.get(`${url}/tenders`);
+        const query = category ? `?category=${category}` : '';
+        const res = await axios.get(`${url}/tenders${query}`);
         return res.data?.data || [];
     } catch (error: any) {
         throw new Error(error.response?.data?.message || 'Failed to fetch backend data');

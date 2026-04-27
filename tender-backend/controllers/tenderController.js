@@ -2,7 +2,8 @@ const TenderModel = require('../models/tenderModel');
 
 exports.getTenders = async (req, res) => {
     try {
-        const tenders = await TenderModel.getAllTenders();
+        const { category } = req.query;
+        const tenders = await TenderModel.getAllTenders(category);
         res.status(200).json({ success: true, data: tenders });
     } catch (error) {
         console.error('Error fetching tenders:', error);
