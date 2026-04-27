@@ -1,6 +1,6 @@
 const cron = require('node-cron');
 const { scrapeTenders } = require('../services/scraper');
-const { sendTelegramAlert, sendEmailAlert } = require('../services/notifier');
+const { sendEmailAlert } = require('../services/notifier');
 const TenderModel = require('../models/tenderModel');
 const fs = require('fs');
 const path = require('path');
@@ -53,11 +53,7 @@ const startCronJobs = () => {
                 if (result.affectedRows > 0) {
                     newTendersCount++;
 
-                    // 1. Telegram
-                    const msg = `<b>New Tender Found!</b>\n\n<b>Title:</b> ${tender.title}\n<b>Dept:</b> ${tender.department}\n<b>ID:</b> ${tender.tender_id}`;
-                    await sendTelegramAlert(msg);
-
-                    // 2. Email
+                    // 1. Email
                     const emailSubject = `New Tender: ${tender.title}`;
                     const emailBody = `
                         <h2>New Tender Alert</h2>
